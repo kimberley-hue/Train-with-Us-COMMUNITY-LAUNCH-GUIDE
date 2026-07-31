@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Community Launch Guide | Train With Us</title>
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --bg:#08131F;
+  --bg-2:#0B1825;
+  --card:#0E1D2C;
+  --card-2:#122436;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.15);
+  --ink:#EEF3F8;
+  --ink-2:#A6B7C6;
+  --ink-3:#6C8195;
+  --accent:#F2CD53;
+  --accent-dim:rgba(242,205,83,.11);
+  --accent-line:rgba(242,205,83,.28);
+  --r:13px;
+  --r-lg:20px;
+  --shadow:0 18px 50px -20px rgba(0,0,0,.75);
+  --sans:"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  --nav-w:268px;
+  --max:720px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.72;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:var(--accent);color:#08131F}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:200;transition:width .1s linear}
+
+/* ---------- TOP BAR (mobile) ---------- */
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:60px;z-index:140;
+  display:none;align-items:center;justify-content:space-between;padding:0 20px;
+  background:rgba(8,19,31,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);
+}
+.menu-btn{background:none;border:1px solid var(--line-2);color:var(--ink);border-radius:9px;padding:7px 13px;font-size:13px;cursor:pointer}
+
+/* ---------- SIDEBAR ---------- */
+.nav{
+  position:fixed;top:0;left:0;width:var(--nav-w);height:100vh;z-index:150;
+  padding:36px 24px 28px;border-right:1px solid var(--line);
+  background:#09151F;display:flex;flex-direction:column;gap:26px;overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.14) transparent;
+}
+.nav::-webkit-scrollbar{width:5px}
+.nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:6px}
+.brand{display:flex;flex-direction:column;gap:9px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-dot{width:26px;height:26px;border-radius:8px;background:var(--accent);position:relative;flex:none}
+.logo-dot:after{content:"";position:absolute;inset:8px;border-radius:3px;background:#08131F}
+.logo-txt{font-size:14px;font-weight:650;letter-spacing:-.01em}
+.brand small{font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-3)}
+.nav-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:11px}
+.nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.nav ol a{
+  display:flex;gap:11px;align-items:baseline;padding:7px 11px;border-radius:9px;
+  font-size:13.5px;color:var(--ink-3);transition:color .22s,background .22s;line-height:1.4;
+}
+.nav ol a .n{font-variant-numeric:tabular-nums;font-size:11px;opacity:.55;min-width:15px}
+.nav ol a:hover{color:var(--ink-2);background:rgba(255,255,255,.03)}
+.nav ol a.active{color:var(--ink);background:rgba(242,205,83,.07);box-shadow:inset 2px 0 0 var(--accent)}
+.nav ol a.active .n{color:var(--accent);opacity:1}
+.nav-foot{margin-top:auto;padding-top:20px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.nav-prog{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.nav-prog .track{flex:1;height:3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.nav-prog .fill{height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .3s}
+.nav-prog span{font-size:11px;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+
+/* ---------- LAYOUT ---------- */
+main{margin-left:var(--nav-w)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.wide{max-width:1060px;margin:0 auto;padding:0 32px}
+.chapter{padding:108px 0 126px;border-bottom:1px solid var(--line);scroll-margin-top:0}
+
+/* ---------- TYPE ---------- */
+h1,h2,h3,h4{margin:0;letter-spacing:-.025em;line-height:1.1;font-weight:680}
+.h-hero{font-size:clamp(42px,6.4vw,80px);line-height:1.02;letter-spacing:-.042em;font-weight:700}
+h2{font-size:clamp(31px,4.4vw,52px);letter-spacing:-.036em}
+h3{font-size:22px;letter-spacing:-.02em;line-height:1.3}
+h4{font-size:15px;letter-spacing:0;font-weight:650}
+p{margin:0 0 22px}
+.lede{font-size:21px;line-height:1.62;color:var(--ink-2)}
+.body{color:var(--ink-2)}
+.body strong{color:var(--ink);font-weight:600}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block}
+.muted{color:var(--ink-3)}
+.sub-label{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin:64px 0 18px}
+
+/* ---------- HERO ---------- */
+.hero{min-height:94vh;display:flex;align-items:center;padding:118px 0 88px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-glow{position:absolute;top:-34%;left:46%;transform:translateX(-50%);width:1150px;height:940px;background:radial-gradient(ellipse at center,rgba(242,205,83,.06),transparent 62%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;max-width:860px}
+.hero-tag{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 11px;border:1px solid var(--accent-line);border-radius:100px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:32px}
+.hero-tag i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:block}
+.hero-sub{font-size:clamp(18px,2.2vw,23px);color:var(--accent);margin:26px 0 28px;font-weight:500;letter-spacing:-.012em}
+.hero-desc{font-size:18px;color:var(--ink-2);max-width:540px;line-height:1.75}
+.hero-desc .beat{display:block;color:var(--ink);margin-top:6px}
+.cta-row{display:flex;flex-wrap:wrap;gap:13px;margin-top:42px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:100px;font-size:15px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:transform .22s,background .22s,border-color .22s,box-shadow .22s,color .22s}
+.btn-p{background:var(--accent);color:#08131F}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 32px -14px rgba(242,205,83,.55)}
+.btn-s{border-color:var(--line-2);color:var(--ink)}
+.btn-s:hover{border-color:var(--accent-line);color:var(--accent);transform:translateY(-2px)}
+.btn svg{width:15px;height:15px;flex:none}
+.hero-meta{display:flex;flex-wrap:wrap;gap:34px;margin-top:66px;padding-top:28px;border-top:1px solid var(--line)}
+.hero-meta div{font-size:12.5px;color:var(--ink-3)}
+.hero-meta b{display:block;font-size:23px;color:var(--ink);font-weight:650;letter-spacing:-.02em;margin-bottom:1px}
+
+/* ---------- QUOTE ---------- */
+.quote{padding:126px 32px;text-align:center;position:relative}
+.quote p{max-width:880px;margin:0 auto;font-size:clamp(27px,4.2vw,45px);line-height:1.24;letter-spacing:-.036em;font-weight:600;color:var(--ink)}
+.quote .attr{margin-top:26px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+.quote:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:54px;background:linear-gradient(180deg,var(--accent),transparent)}
+
+/* ---------- CHAPTER HEAD ---------- */
+.ch-head{margin-bottom:48px}
+.ch-num{display:inline-flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin-bottom:20px}
+.ch-num .bar{width:32px;height:1px;background:var(--accent-line);display:block}
+.principle{margin-top:32px;padding-left:22px;border-left:2px solid var(--accent);font-size:19px;line-height:1.58;color:var(--ink);font-weight:500;letter-spacing:-.012em}
+.principle span{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:650}
+
+/* ---------- TAKEAWAY ---------- */
+.takeaway{margin-top:54px;padding:29px 32px;border-radius:var(--r-lg);background:var(--accent-dim);border:1px solid var(--accent-line)}
+.takeaway h4{color:var(--accent);font-size:10px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:15px}
+.takeaway p{margin:0;font-size:21px;line-height:1.44;letter-spacing:-.022em;font-weight:550;color:var(--ink)}
+.takeaway p em{font-style:normal;color:var(--accent)}
+
+/* ---------- CARDS ---------- */
+.grid{display:grid;gap:15px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:25px;transition:transform .28s cubic-bezier(.2,.7,.3,1),border-color .28s,box-shadow .28s}
+.card:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:var(--shadow)}
+.card h4{margin-bottom:8px;font-size:16px}
+.card p{margin:0;font-size:14.5px;line-height:1.62;color:var(--ink-2)}
+.ic{width:37px;height:37px;border-radius:11px;background:rgba(242,205,83,.08);display:grid;place-items:center;margin-bottom:17px;border:1px solid var(--accent-line)}
+.ic svg{width:18px;height:18px;stroke:var(--accent);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- IS / ISN'T ---------- */
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:26px}
+.pane{border-radius:var(--r-lg);padding:26px;border:1px solid var(--line);background:var(--card)}
+.pane.yes{border-color:var(--accent-line);background:rgba(242,205,83,.045)}
+.pane h4{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px;color:var(--ink-3)}
+.pane.yes h4{color:var(--accent)}
+.pane ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:13px}
+.pane li{display:flex;gap:11px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.pane li svg{width:15px;height:15px;flex:none;margin-top:5px;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pane.yes li svg{stroke:var(--accent)}
+.pane.no li svg{stroke:var(--ink-3)}
+
+/* ---------- ACTIONS ---------- */
+.actions{margin:42px 0 0;padding:0;list-style:none;counter-reset:a}
+.actions li{counter-increment:a;position:relative;padding:17px 0 17px 52px;border-top:1px solid var(--line);font-size:16px;color:var(--ink-2);line-height:1.6}
+.actions li:last-child{border-bottom:1px solid var(--line)}
+.actions li:before{content:counter(a,decimal-leading-zero);position:absolute;left:0;top:17px;font-size:10.5px;color:var(--accent);font-variant-numeric:tabular-nums;border:1px solid var(--accent-line);border-radius:7px;padding:3px 7px}
+.actions li b{color:var(--ink);font-weight:600}
+
+/* ---------- CHECKLIST ---------- */
+.checklist{margin-top:42px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 27px}
+.checklist header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.checklist header h4{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.cl-count{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cl-count b{color:var(--accent)}
+.check{display:flex;gap:14px;align-items:flex-start;padding:11px 0;cursor:pointer;font-size:15.5px;color:var(--ink-2);line-height:1.55;user-select:none;transition:color .2s}
+.check:hover{color:var(--ink)}
+.box{width:19px;height:19px;border-radius:6px;border:1.5px solid var(--line-2);flex:none;margin-top:3px;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.box svg{width:11px;height:11px;stroke:#08131F;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.5);transition:opacity .18s,transform .24s cubic-bezier(.2,1.5,.4,1)}
+.check.done .box{background:var(--accent);border-color:var(--accent)}
+.check.done .box svg{opacity:1;transform:scale(1)}
+.check.done{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.18)}
+
+/* ---------- FORMULA ---------- */
+.formula{max-width:520px;margin:0 auto;position:relative;padding:0}
+.f-line{position:absolute;left:29px;top:34px;bottom:34px;width:2px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.f-line i{position:absolute;top:0;left:0;width:100%;height:0;background:var(--accent);transition:height 1.6s cubic-bezier(.3,.7,.2,1)}
+.formula.in .f-line i{height:100%}
+.f-step{display:flex;gap:24px;align-items:flex-start;padding:15px 0;position:relative;opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
+.formula.in .f-step{opacity:1;transform:none}
+.formula.in .f-step:nth-child(2){transition-delay:.15s}
+.formula.in .f-step:nth-child(3){transition-delay:.5s}
+.formula.in .f-step:nth-child(4){transition-delay:.85s}
+.formula.in .f-step:nth-child(5){transition-delay:1.2s}
+.f-dot{width:60px;height:60px;border-radius:18px;background:var(--card);border:1px solid var(--line-2);display:grid;place-items:center;flex:none;position:relative;z-index:2;transition:border-color .5s,background .5s}
+.formula.in .f-dot{border-color:var(--accent-line);background:#101f2e}
+.f-dot svg{width:23px;height:23px;stroke:var(--accent);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.f-txt h4{font-size:23px;letter-spacing:-.025em;margin-bottom:5px}
+.f-txt p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.6}
+
+/* ---------- ROADMAP ---------- */
+.roadmap{display:flex;gap:0;margin-top:40px;position:relative;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.roadmap::-webkit-scrollbar{display:none}
+.rm{flex:1;min-width:168px;text-align:center;position:relative;padding:0 8px}
+.rm:before{content:"";position:absolute;top:19px;left:0;right:0;height:1px;background:var(--line)}
+.rm:first-child:before{left:50%}
+.rm:last-child:before{right:50%}
+.rm .node{width:38px;height:38px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line-2);margin:0 auto 18px;display:grid;place-items:center;position:relative;z-index:2;font-size:12px;font-weight:650;color:var(--ink-3);transition:border-color .4s,color .4s,background .4s}
+.roadmap.in .rm .node{border-color:var(--accent);color:var(--accent)}
+.roadmap.in .rm:last-child .node{background:var(--accent);color:#08131F}
+.rm h4{font-size:14.5px;margin-bottom:5px}
+.rm p{margin:0;font-size:12.5px;color:var(--ink-3);line-height:1.5}
+
+/* ---------- DIAGRAM ---------- */
+.diagram{margin-top:34px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);padding:32px 26px;text-align:center}
+.diagram svg{width:100%;max-width:600px;height:auto}
+.diagram figcaption{margin:22px auto 0;font-size:13px;color:var(--ink-3);max-width:420px;line-height:1.6}
+
+/* ---------- CALENDAR ---------- */
+.cal-week{margin-top:32px}
+.cal-week > h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.cal-week > .sub{font-size:14.5px;color:var(--ink-3);margin-bottom:18px}
+.cal-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.14) transparent}
+.cal-row::-webkit-scrollbar{height:6px}
+.cal-row::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:6px}
+.day{
+  flex:1 0 205px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:18px 17px;transition:border-color .28s,transform .28s,box-shadow .28s;
+}
+.day:hover{border-color:var(--line-2);transform:translateY(-3px);box-shadow:var(--shadow)}
+.day.done{border-color:var(--accent-line);background:rgba(242,205,83,.05)}
+.day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.day-head .d{font-size:12.5px;font-weight:650;letter-spacing:.02em}
+.day-head .ring{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;flex:none;transition:background .25s,border-color .25s}
+.day-head .ring svg{width:10px;height:10px;stroke:#08131F;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
+.day.done .ring{background:var(--accent);border-color:var(--accent)}
+.day.done .ring svg{opacity:1}
+.day .check{font-size:13.5px;padding:8px 0;gap:11px}
+.day .box{width:16px;height:16px;border-radius:5px;margin-top:2px}
+.day .box svg{width:9px}
+.wk-card{flex:1 0 260px}
+
+/* ---------- ACCORDION ---------- */
+.acc{margin-top:32px;border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-btn{
+  width:100%;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;
+  padding:26px 4px;display:flex;align-items:center;gap:18px;font-size:19px;font-weight:600;
+  letter-spacing:-.02em;transition:color .22s;
+}
+.acc-btn:hover{color:var(--accent)}
+.acc-btn .idx{font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:20px;font-weight:500}
+.acc-btn .plus{margin-left:auto;width:22px;height:22px;position:relative;flex:none}
+.acc-btn .plus:before,.acc-btn .plus:after{content:"";position:absolute;top:50%;left:50%;background:var(--ink-3);border-radius:2px;transition:transform .3s cubic-bezier(.3,.8,.3,1),background .22s}
+.acc-btn .plus:before{width:13px;height:1.5px;transform:translate(-50%,-50%)}
+.acc-btn .plus:after{width:1.5px;height:13px;transform:translate(-50%,-50%)}
+.acc-btn:hover .plus:before,.acc-btn:hover .plus:after{background:var(--accent)}
+.acc-item.open .acc-btn{color:var(--accent)}
+.acc-item.open .plus:after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.acc-item.open .plus:before{background:var(--accent)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.3,.8,.3,1)}
+.acc-inner{padding:0 4px 34px;color:var(--ink-2);font-size:15.5px;line-height:1.7}
+.acc-inner > p:first-child{margin-top:0}
+.acc-meta{font-size:13px;color:var(--ink-3);margin:-14px 0 24px;padding-left:38px}
+
+/* ---------- COPY BLOCK ---------- */
+.cb{border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);margin:16px 0 22px;overflow:hidden}
+.cb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+.cb-head span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.cp{background:none;border:1px solid var(--line-2);color:var(--ink-2);border-radius:7px;padding:5px 11px;font-size:11.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .22s;white-space:nowrap}
+.cp svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cp:hover{border-color:var(--accent-line);color:var(--accent)}
+.cp.ok{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.cb-body{padding:18px 18px 6px;font-size:14.5px;line-height:1.72;color:var(--ink-2);white-space:pre-wrap;word-break:break-word}
+.cb-body strong{color:var(--ink)}
+.tokens{display:flex;flex-direction:column;gap:10px;margin:8px 0 26px;align-items:flex-start}
+.tokens > span{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px}
+.tok{font-family:var(--mono);font-size:11.5px;color:var(--accent);background:var(--accent-dim);border:1px solid var(--accent-line);border-radius:6px;padding:3px 8px}
+
+/* ---------- METRICS ---------- */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:36px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;transition:transform .28s,border-color .28s,box-shadow .28s}
+.metric:hover{transform:translateY(-4px);border-color:var(--accent-line);box-shadow:var(--shadow)}
+.m-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.m-top .ic{margin:0;width:32px;height:32px;border-radius:9px}
+.m-top .ic svg{width:16px;height:16px}
+.m-trend{font-size:11px;color:var(--accent);background:var(--accent-dim);border-radius:20px;padding:3px 9px;font-variant-numeric:tabular-nums}
+.m-val{font-size:38px;font-weight:680;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.m-name{font-size:13.5px;color:var(--ink-2);margin-bottom:14px}
+.m-track{height:3px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.m-track i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width 1.4s cubic-bezier(.3,.8,.2,1)}
+.m-foot{font-size:11.5px;color:var(--ink-3);margin-top:9px}
+
+.target{margin-top:15px;display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.target .card{padding:22px 24px}
+.target b{color:var(--accent);font-size:26px;font-weight:680;letter-spacing:-.03em;display:block;margin-bottom:4px}
+
+/* ---------- NOTE / CALLOUT ---------- */
+.note{margin-top:38px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:0 var(--r) var(--r) 0;background:rgba(255,255,255,.017);padding:22px 26px}
+.note h4{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.note p{margin:0;font-size:15.5px;line-height:1.68;color:var(--ink-2)}
+.note p + p{margin-top:12px}
+
+/* ---------- MISTAKES ---------- */
+.mistakes{margin-top:26px;display:flex;flex-direction:column;gap:1px}
+.mis{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink-2);line-height:1.55}
+.mis:last-child{border-bottom:1px solid var(--line)}
+.mis svg{width:16px;height:16px;flex:none;margin-top:4px;stroke:var(--ink-3);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mis b{color:var(--ink);font-weight:600}
+
+/* ---------- APP LINKS ---------- */
+.applinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.applink{display:flex;align-items:center;gap:13px;padding:15px 22px 15px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);transition:border-color .24s,transform .24s}
+.applink:hover{border-color:var(--accent-line);transform:translateY(-2px)}
+.applink svg{width:20px;height:20px;stroke:var(--accent);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.applink div small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.applink div b{font-size:14.5px;font-weight:600}
+
+/* ---------- FINAL ---------- */
+.final{padding:150px 0 130px;text-align:center;position:relative;overflow:hidden}
+.final-glow{position:absolute;bottom:-40%;left:50%;transform:translateX(-50%);width:1000px;height:800px;background:radial-gradient(ellipse at center,rgba(242,205,83,.07),transparent 62%);pointer-events:none}
+.final .wrap{position:relative;z-index:2}
+.closer{margin-top:64px;font-size:clamp(30px,5vw,54px);line-height:1.16;letter-spacing:-.04em;font-weight:680}
+.closer em{font-style:normal;color:var(--accent);display:block}
+.sig{margin-top:56px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--ink-3);letter-spacing:.02em}
+
+/* ---------- REVEAL ---------- */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){
+  .rv,.f-step{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1080px){
+  :root{--nav-w:0px}
+  main{margin-left:0;padding-top:60px}
+  .topbar{display:flex}
+  .nav{transform:translateX(-100%);transition:transform .34s cubic-bezier(.3,.8,.3,1);width:292px;box-shadow:0 0 80px rgba(0,0,0,.6);padding-top:74px}
+  .nav.open{transform:none}
+  .scrim{position:fixed;inset:0;background:rgba(4,9,15,.62);backdrop-filter:blur(3px);z-index:145;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .g4,.g3{grid-template-columns:repeat(2,1fr)}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .quote{padding:96px 26px}
+  .chapter{padding:84px 0 96px}
+}
+@media (max-width:660px){
+  body{font-size:16px}
+  .wrap,.wide{padding:0 22px}
+  .g2,.g3,.g4,.dual,.metrics,.target{grid-template-columns:1fr}
+  .lede{font-size:19px}
+  .hero{min-height:auto;padding:74px 0 62px}
+  .hero-meta{gap:22px}
+  .takeaway{padding:24px 22px}.takeaway p{font-size:19px}
+  .quote{padding:74px 22px}
+  .chapter{padding:66px 0 76px}
+  .final{padding:96px 0 84px}
+  .btn{width:100%;justify-content:center}
+  .acc-btn{font-size:17px;padding:22px 2px;gap:12px}
+  .acc-meta{padding-left:0}
+  .f-step{gap:18px}
+  .f-dot{width:50px;height:50px;border-radius:15px}
+  .f-line{left:24px}
+  .f-txt h4{font-size:20px}
+  .checklist{padding:20px 20px}
+  .roadmap{gap:0}
+}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+
+<div class="topbar">
+  <div class="logo"><span class="logo-dot"></span><span class="logo-txt">Train With Us</span></div>
+  <button class="menu-btn" id="menuBtn">Chapters</button>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<nav class="nav" id="nav">
+  <div class="brand">
+    <div class="logo"><span class="logo-dot"></span><span class="logo-txt">Train With Us</span></div>
+    <small>Community Launch Guide</small>
+  </div>
+  <div>
+    <div class="nav-label">Chapters</div>
+    <ol id="navList">
+      <li><a href="#welcome"><span class="n">01</span> Welcome</a></li>
+      <li><a href="#why"><span class="n">02</span> Why Train With Us Exists</a></li>
+      <li><a href="#formula"><span class="n">03</span> The Community Formula</a></li>
+      <li><a href="#leader"><span class="n">04</span> Your Role as a Leader</a></li>
+      <li><a href="#prepare"><span class="n">05</span> Preparing for Launch</a></li>
+      <li><a href="#communities"><span class="n">06</span> Building Your Communities</a></li>
+      <li><a href="#coaches"><span class="n">07</span> Activating Your Coaches</a></li>
+      <li><a href="#thirty"><span class="n">08</span> The First 30 Days</a></li>
+      <li><a href="#assets"><span class="n">09</span> Launch Assets</a></li>
+      <li><a href="#metrics"><span class="n">10</span> Measuring Success</a></li>
+      <li><a href="#faq"><span class="n">11</span> Frequently Asked Questions</a></li>
+      <li><a href="#final"><span class="n">12</span> Final Thoughts</a></li>
+    </ol>
+  </div>
+  <div class="nav-foot">
+    <div class="nav-prog">
+      <div class="track"><div class="fill" id="clFill"></div></div>
+      <span id="clText">0 / 0</span>
+    </div>
+    Your launch checklist.<br>Tick items as you go.
+  </div>
+</nav>
+
+<main>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="wrap">
+    <span class="hero-tag rv"><i></i> For gym owners &amp; managers</span>
+    <h1 class="h-hero rv d1">The Community<br>Launch Guide</h1>
+    <p class="hero-sub rv d2">Your Guide to Building Belonging in your Community with Train With Us</p>
+    <p class="hero-desc rv d3">
+      Everything you need to confidently launch Train With Us inside your gym.
+      <span class="beat">Build connection. Create momentum. Turn members into a community.</span>
+    </p>
+    <div class="cta-row rv d4">
+      <a class="btn btn-p" href="#welcome">Start Building
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-s" href="#assets">Jump to Launch Assets
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+    </div>
+    <div class="hero-meta rv d4">
+      <div><b>12</b> Chapters</div>
+      <div><b>30</b> Day launch plan</div>
+      <div><b>6</b> Asset libraries</div>
+      <div><b>4</b> Things that matter most</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ INTRO ============================ -->
+<section class="chapter" id="intro">
+  <div class="wrap">
+    <span class="eyebrow rv">From the Founders</span>
+    <h2 class="rv d1" style="max-width:16ch">You didn't buy software.</h2>
+    <div class="body rv d2" style="margin-top:36px">
+      <p class="lede">You made a decision that connection inside your gym is no longer going to be left to chance.</p>
+      <p>Most gyms are full of people standing three feet apart who have never spoken. They share a room, a workout, and a coach, but they never build a relationship.</p>
+      <p>Then life gets busy.</p>
+      <p>And when nothing is holding them there, they quietly stop showing up.</p>
+      <p><strong>That's the problem Train With Us was built to solve.</strong></p>
+      <p>Not by replacing your coaching or your culture, but by strengthening everything that happens between workouts. Helping members find their people, know who's showing up, and stay connected long after class ends.</p>
+      <p>This guide isn't software onboarding.<br><strong>It's community onboarding.</strong></p>
+      <p>It's the playbook we'd hand you if we were standing beside you for the next 30 days, helping you launch Train With Us inside your gym.</p>
+      <p>One thing we want to be clear about: <strong>Train With Us is a tool, not a shortcut.</strong> The platform works when it's used consistently. The effort you put in during launch becomes the foundation for a stronger, more connected community for years to come.</p>
+      <p>Read the principle before the action items. The action tells you what to do. The principle reminds you why it matters.</p>
+      <p class="muted" style="margin-bottom:0">Let's build something your members don't just attend. Let's build something they belong to.</p>
+    </div>
+
+    <div class="applinks rv">
+      <a class="applink" href="https://apps.apple.com/ca/app/train-with-us/id6749589955" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 18.5v-13M12 5.5c-2 0-4 1.2-4 3.5 2.4 0 4-1.4 4-3.5zM12 5.5c2 0 4 1.2 4 3.5-2.4 0-4-1.4-4-3.5z"/><rect x="4" y="2" width="16" height="20" rx="3"/></svg>
+        <div><small>Download</small><b>iOS · App Store</b></div>
+      </a>
+      <a class="applink" href="https://play.google.com/store/apps/details?id=dev.stacked.trainwithus" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M4 3l12 9-12 9V3z"/><path d="M16 12l4-2.6M16 12l4 2.6"/></svg>
+        <div><small>Download</small><b>Android · Google Play</b></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUOTE 01 ============================ -->
+<div class="quote">
+  <p class="rv">"People don't stay for the workout.<br>They stay where they feel they belong."</p>
+  <div class="attr rv d1">Chapter One</div>
+</div>
+
+<!-- ============================ CH 01 ============================ -->
+<section class="chapter" id="welcome">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num rv"><span class="bar"></span> Chapter 01</div>
+      <h2 class="rv d1">Welcome</h2>
+      <div class="principle rv d2"><span>The guiding principle</span>A launch is not an announcement. It's the first thirty days of a new habit.</div>
+    </div>
+
+    <div class="body rv">
+      <p>Here's what we've learned watching gyms launch this: the ones who succeed don't do more than everyone else. They do less, on purpose, for longer.</p>
+      <p>They pick a handful of communities. They get their coaches genuinely bought in before members hear a word. They mention it every day for a month instead of once in a newsletter. And then it stops being a launch and becomes how their gym works.</p>
+      <p>The ones who struggle treat it like a product release. Big email, QR code on the wall, hope. Two weeks later the wall is the only place it still exists.</p>
+      <p>So set your expectation correctly before you start: <strong>you are not installing an app this month. You are changing what happens in the ten minutes before and after class.</strong></p>
+    </div>
+
+    <h3 class="rv" style="margin-top:54px">How to use this guide</h3>
+    <div class="grid g3 rv d1" style="margin-top:22px">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <h4>Read it once, fully</h4>
+        <p>Front to back, no clicking around. You'll launch better because you understood the why first.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h4>Then work the checklists</h4>
+        <p>Every chapter ends in boxes you can tick. Tick them as you go. That's your real launch plan.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h4>Share it with your team</h4>
+        <p>Chapter 07 is written for your coaches. Send them the link. Your launch lives or dies on the floor.</p>
+      </div>
+    </div>
+
+    <div class="note rv">
+      <h4>If you only do four things</h4>
+      <p>Create 3 communities. Add 2 events. Activate 3 coaches. Send the launch email.</p>
+      <p>That's a real launch. Everything else in this guide makes it better, not possible.</p>
+    </div>
+
+    <ul class="actions rv">
+      <li><b>Block 45 minutes this week.</b> Not between classes. Somewhere you can actually think.</li>
+      <li><b>Name one owner.</b> One person accountable for the launch. It can be you. It cannot be "the team."</li>
+      <li><b>Pick a launch date</b> two to three weeks out. Close enough to matter, far enough to prepare.</li>
+      <li><b>Tell your coaches it's coming</b> before they hear it from a member.</li>
+    </ul>
+
+    <div class="checklist rv" data-cl>
+      <header><h4>Chapter 01 checklist</h4><div class="cl-count"></div></header>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Read this guide end to end</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Assign one launch owner</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Choose your launch date</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Give your coaching team a heads up</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Share this guide with your team</label>
+    </div>
+
+    <div class="takeaway rv">
+      <h4>The Takeaway</h4>
+      <p>A launch isn't a date you announce.<br><em>It's a plan you prepare, then execute for thirty days.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUOTE 02 ============================ -->
+<div class="quote">
+  <p class="rv">"No one should have to pursue<br>health and fitness alone."</p>
+  <div class="attr rv d1">Chapter Two</div>
+</div>
+
+<!-- ============================ CH 02 ============================ -->
+<section class="chapter" id="why">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num rv"><span class="bar"></span> Chapter 02</div>
+      <h2 class="rv d1">Why Train With Us Exists</h2>
+      <div class="principle rv d2"><span>The guiding principle</span>Community shouldn't happen by chance. It should be designed.</div>
+    </div>
+
+    <div class="body rv">
+      <p>Every gym owner we've met can tell the same story. Someone joined, trained hard for six weeks, told you it was the best decision they'd made, then quietly disappeared.</p>
+      <p>They didn't leave because the coaching was bad. <strong>They left because they never felt connected.</strong></p>
+      <p>And the members who stay for years almost always tell a different story. They'll mention a person before they mention a program. A friend who texted them. A group that expected them Saturday morning. Someone who noticed.</p>
+      <p>That difference is not luck. It's just usually unmanaged. Some gyms get community anyway, through a great front desk, a natural connector in the 6am class, a coach who remembers everything. But it's fragile. That person leaves, the class time changes, and the thing you couldn't quite explain leaves with them.</p>
+      <p>Train With Us makes it deliberate. It's the social layer of your gym: members find people with similar goals, coaches build real communities, events fill faster, and showing up feels easier.</p>
+    </div>
+
+    <div class="dual rv">
+      <div class="pane yes">
+        <h4>What it is</h4>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> The social layer of your gym</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Where members find people with similar goals</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Where coaches build real communities</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Where events fill faster</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Where showing up feels easier</li>
+        </ul>
+      </div>
+      <div class="pane no">
+        <h4>What it isn't</h4>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg> A booking or billing system</li>
+          <li><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg> A workout tracker or leaderboard</li>
+          <li><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg> A class scheduler</li>
+          <li><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg> A public social network</li>
+          <li><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg> A marketing platform</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub-label rv">Who it's for</div>
+    <div class="grid g3 rv d1">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V9l6-5 6 5v12M10 21v-6h4v6"/></svg></div>
+        <h4>Gyms</h4>
+        <p>That care about community, not just attendance.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 9a3 3 0 1 0-6 0"/><circle cx="11" cy="6" r="3"/><path d="M5 21v-3a6 6 0 0 1 12 0v3"/><path d="M19 11l2 2-2 2"/></svg></div>
+        <h4>Coaches</h4>
+        <p>Who want deeper relationships with the members they see every day.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+        <h4>Members</h4>
+        <p>Who value connection, accountability and belonging.</p>
+      </div>
+    </div>
+
+    <div class="sub-label rv">What members can actually do</div>
+    <div class="grid g2 rv d1">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="7" r="2.2"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3A4.5 4.5 0 0 1 15 18.5V20"/><path d="M17 12.5c2 .4 4 1.7 4 4V18"/></svg></div>
+        <h4>Join goal-based &amp; coach-led groups</h4>
+        <p>Instead of guessing where they fit, the app shows them.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></div>
+        <h4>RSVP to events</h4>
+        <p>One tap. No more "maybe." Clear plans with real people.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0-7.1-4.3L3.5 20l4.3-1.4A8 8 0 0 0 12 20z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg></div>
+        <h4>See who's going before they arrive</h4>
+        <p>Walking into a room where you know someone changes everything.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="19" cy="17" r="3"/></svg></div>
+        <h4>Chat, plan sessions, find partners</h4>
+        <p>Without relying on Facebook, Instagram or a group text nobody reads.</p>
+      </div>
+    </div>
+
+    <div class="takeaway rv">
+      <h4>The Takeaway</h4>
+      <p>Your members already want to belong somewhere.<br><em>Your job is to make it obvious that it's here.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUOTE 03 ============================ -->
+<div class="quote">
+  <p class="rv">"Belonging isn't a feeling you hope for.<br>It's a chain you can build."</p>
+  <div class="attr rv d1">Chapter Three</div>
+</div>
+
+<!-- ============================ CH 03 ============================ -->
+<section class="chapter" id="formula">
+  <div class="wide">
+    <div class="ch-head" style="max-width:var(--max);margin-left:auto;margin-right:auto">
+      <div class="ch-num rv"><span class="bar"></span> Chapter 03</div>
+      <h2 class="rv d1">The Community Formula</h2>
+      <div class="principle rv d2"><span>The guiding principle</span>Retention is not the goal. It's the last link in a chain that starts with belonging.</div>
+    </div>
+
+    <div class="body rv" style="max-width:var(--max);margin:0 auto 26px">
+      <p>Most retention strategies start at the end. Discounts, challenges, win-back campaigns, all trying to fix a number that was decided months earlier, upstream.</p>
+      <p>The chain only runs one direction. Get the first link right and the rest follow on their own.</p>
+    </div>
+
+    <div class="formula" id="formula">
+      <div class="f-line"><i></i></div>
+      <div class="f-step">
+        <div class="f-dot"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="3.4"/><path d="M20 8v6M17 11h6"/></svg></div>
+        <div class="f-txt"><h4>Belonging</h4><p>Someone here knows my name, my goal and whether I showed up.</p></div>
+      </div>
+      <div class="f-step">
+        <div class="f-dot"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></svg></div>
+        <div class="f-txt"><h4>Consistency</h4><p>I keep showing up, because people are expecting me.</p></div>
+      </div>
+      <div class="f-step">
+        <div class="f-dot"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <div class="f-txt"><h4>Results</h4><p>Consistency does what no perfect program ever could.</p></div>
+      </div>
+      <div class="f-step">
+        <div class="f-dot"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6 6.6 1-4.8 4.6 1.1 6.4L12 17l-5.8 3 1.1-6.4L2.5 9 9.1 8z"/></svg></div>
+        <div class="f-txt"><h4>Retention</h4><p>Nobody cancels a place that's visibly changing their life.</p></div>
+      </div>
+    </div>
+
+    <figure class="diagram rv" style="max-width:var(--max);margin-left:auto;margin-right:auto">
+      <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: the same members before and after, connected through Train With Us at the centre">
+        <defs>
+          <g id="tw-person">
+            <circle cx="0" cy="-7" r="6.2"/>
+            <path d="M-9.5 10.5a9.5 9.5 0 0 1 19 0"/>
+          </g>
+        </defs>
+
+        <!-- BEFORE -->
+        <g stroke="rgba(255,255,255,.22)" stroke-width="1.3" fill="none" stroke-linecap="round">
+          <use href="#tw-person" x="68"  y="62"/>
+          <use href="#tw-person" x="140" y="46"/>
+          <use href="#tw-person" x="190" y="112"/>
+          <use href="#tw-person" x="58"  y="140"/>
+          <use href="#tw-person" x="128" y="168"/>
+          <use href="#tw-person" x="196" y="204"/>
+        </g>
+        <text x="128" y="268" text-anchor="middle" fill="#6C8195" font-size="10.5" font-family="Inter,sans-serif" letter-spacing="2">BEFORE</text>
+        <text x="128" y="290" text-anchor="middle" fill="#6C8195" font-size="11.5" font-family="Inter,sans-serif">Same room. No relationships.</text>
+
+        <!-- ARROW -->
+        <path d="M258 130h44" stroke="rgba(242,205,83,.5)" stroke-width="1.2" fill="none"/>
+        <path d="M296 124l7 6-7 6" stroke="rgba(242,205,83,.5)" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- AFTER: connections -->
+        <g stroke="rgba(242,205,83,.5)" stroke-width="1" fill="none">
+          <path d="M450 46 L450 100 M534 104 L478 118 M506 200 L466 152 M394 200 L434 152 M366 104 L422 118"/>
+        </g>
+        <g stroke="rgba(242,205,83,.2)" stroke-width="1" fill="none">
+          <path d="M450 46 L534 104 L506 200 L394 200 L366 104 Z"/>
+        </g>
+
+        <!-- AFTER: members -->
+        <g stroke="#F2CD53" stroke-width="1.4" fill="none" stroke-linecap="round">
+          <use href="#tw-person" x="450" y="40"/>
+          <use href="#tw-person" x="538" y="100"/>
+          <use href="#tw-person" x="508" y="200"/>
+          <use href="#tw-person" x="392" y="200"/>
+          <use href="#tw-person" x="362" y="100"/>
+        </g>
+
+        <!-- AFTER: TWU hub -->
+        <rect x="422" y="102" width="56" height="56" rx="17" fill="#F2CD53"/>
+        <rect x="440" y="120" width="20" height="20" rx="5" fill="#08131F"/>
+        <text x="450" y="268" text-anchor="middle" fill="#F2CD53" font-size="10.5" font-family="Inter,sans-serif" letter-spacing="2">AFTER</text>
+        <text x="450" y="290" text-anchor="middle" fill="#F2CD53" font-size="11.5" font-family="Inter,sans-serif">Connected through Train With Us.</text>
+      </svg>
+      <figcaption>Same members. Same room. What changes is that something now sits in the middle, holding the relationships together when life gets busy.</figcaption>
+    </figure>
+
+    <div style="max-width:var(--max);margin:0 auto">
+      <div class="takeaway rv">
+        <h4>The Takeaway</h4>
+        <p>Belonging → Consistency → Results → Retention.<br><em>Work the first link. The rest take care of themselves.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUOTE 04 ============================ -->
+<div class="quote">
+  <p class="rv">"Technology doesn't build culture.<br>Leaders do."</p>
+  <div class="attr rv d1">Chapter Four</div>
+</div>
+
+<!-- ============================ CH 04 ============================ -->
+<section class="chapter" id="leader">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num rv"><span class="bar"></span> Chapter 04</div>
+      <h2 class="rv d1">Your Role as a Leader</h2>
+      <div class="principle rv d2"><span>The guiding principle</span>Train With Us works best when it's owned internally. The app supports your culture, it doesn't replace it.</div>
+    </div>
+
+    <div class="body rv">
+      <p>We want to be clear about something, because getting this wrong is the single biggest reason launches stall: <strong>the platform is a tool, and the tool needs to be used to work.</strong></p>
+      <p>No app has ever made a room warmer. What it can do is remove every excuse not to connect. It gives people a reason to talk, a place to plan, and proof that someone else will be there.</p>
+      <p>The rest is you. Members take their cues from the people they respect. If their coach is in there posting, they'll be in there. If the owner mentions it three times a week, it matters. If nobody references it after launch week, they'll correctly conclude it wasn't important.</p>
+    </div>
+
+    <div class="sub-label rv">Who does what</div>
+    <div class="grid g3 rv d1">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-5h6v5"/></svg></div>
+        <h4>Owners reinforce behaviour</h4>
+        <p>You set the standard, protect the time, and celebrate it out loud. Every week.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><circle cx="10" cy="7" r="3.4"/><path d="M18 4l3 3-3 3"/></svg></div>
+        <h4>Coaches and staff lead conversations</h4>
+        <p>Your whole team owns their channels, posts in them, and pulls quieter members in by name.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div>
+        <h4>Members do the rest</h4>
+        <p>Once it feels alive, they take over. Your job is getting it to that point.</p>
+      </div>
+    </div>
+
+    <div class="note rv">
+      <h4>One clarification before we go further</h4>
+      <p>When we say <strong>coaches</strong>, we mean your whole team. Coaches, front desk, managers, anyone who talks to members. Every one of them is a leader in your members' eyes, and every one of them can start a conversation.</p>
+    </div>
+
+    <div class="sub-label rv">The Dashboard is the gamechanger</div>
+    <div class="body rv d1" style="margin-top:-2px">
+      <p>Leading well has always been limited by one thing: you can't act on what you can't see. You know your memberships. You rarely know your members.</p>
+      <p>The Dashboard closes that gap. It's the one place where you and your staff can see what's actually happening inside your community. Who joined, who's engaged, which channels are alive, which events are filling, and, most importantly, <strong>who has gone quiet.</strong></p>
+      <p>That's the difference between managing memberships and leading members. A billing report tells you someone cancelled. The Dashboard tells you three weeks earlier that they stopped showing up in the run club, so you still have time to reach out.</p>
+    </div>
+
+    <div class="grid g3 rv d1" style="margin-top:26px">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 15v-3M12 15V9M17 15v-5"/></svg></div>
+        <h4>Clarity in one place</h4>
+        <p>Downloads, joins, RSVPs, conversations. No spreadsheets, no guessing.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/><path d="M11 8v3l2 1.5"/></svg></div>
+        <h4>Spot the drift early</h4>
+        <p>See who's disengaging while there's still time to do something about it.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><circle cx="10" cy="7" r="3.4"/><path d="M18 4l3 3-3 3"/></svg></div>
+        <h4>Point your staff at people</h4>
+        <p>Give a coach five names instead of a vague instruction to "engage more."</p>
+      </div>
+    </div>
+
+    <div class="note rv">
+      <h4>Why we built this: retention</h4>
+      <p>Every gym owner is running the same maths. Acquiring a new member costs real money. Keeping an existing one costs a conversation.</p>
+      <p>Connected members train more consistently, get better results, refer more friends, and stay materially longer. That's the whole business case, and it's the reason Train With Us exists. Community isn't the soft part of your gym. <strong>It's your most durable retention strategy.</strong></p>
+    </div>
+
+    <div class="note rv">
+      <h4>Say this out loud to your team</h4>
+      <p>"This isn't extra admin. It's the same relationship-building you already do, just somewhere it doesn't disappear the moment class ends."</p>
+    </div>
+
+    <ul class="actions rv">
+      <li><b>Model it before you mandate it.</b> Post first. Join a community. RSVP to something.</li>
+      <li><b>Reference it in normal conversation.</b> Not as an announcement, as the place things happen now.</li>
+      <li><b>Give your coaches ownership,</b> not instructions. A community with their name on it gets tended.</li>
+      <li><b>Protect it for thirty days.</b> Put it on your weekly team agenda so it can't quietly drop off.</li>
+    </ul>
+
+    <div class="checklist rv" data-cl>
+      <header><h4>Chapter 04 checklist</h4><div class="cl-count"></div></header>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Download the app yourself and complete your profile</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Post in a community before asking anyone else to</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Add Train With Us to your weekly team meeting agenda</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Assign each coach or staff member a channel they own</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Get your team into the Dashboard and walk through it together</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Commit out loud to thirty days of visible support</label>
+    </div>
+
+    <div class="takeaway rv">
+      <h4>The Takeaway</h4>
+      <p>Your members will care about this exactly as much as you visibly do.<br><em>Go first.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUOTE 05 ============================ -->
+<div class="quote">
+  <p class="rv">"Launch day is easy.<br>Launch day is not the work."</p>
+  <div class="attr rv d1">Chapter Five</div>
+</div>
+
+<!-- ============================ CH 05 ============================ -->
+<section class="chapter" id="prepare">
+  <div class="wide">
+    <div class="ch-head" style="max-width:var(--max);margin:0 auto 48px">
+      <div class="ch-num rv"><span class="bar"></span> Chapter 05</div>
+      <h2 class="rv d1">Preparing for Launch</h2>
+      <div class="principle rv d2"><span>The guiding principle</span>Nothing should be empty on day one. Members judge a room by whether anyone's in it.</div>
+    </div>
+
+    <div class="body rv" style="max-width:var(--max);margin:0 auto">
+      <p>The single fastest way to lose a launch is to send members somewhere that looks abandoned. Empty communities. No events. No coaches. They'll open it once, see nothing, and never open it again, and getting a second first impression is almost impossible.</p>
+      <p>So the order matters. Set the room before you invite anyone into it.</p>
+    </div>
+
+    <div class="sub-label rv" style="max-width:var(--max);margin-left:auto;margin-right:auto">The launch, in five moves</div>
+    <div class="roadmap rv d1" id="roadmap">
+      <div class="rm"><div class="node">01</div><h4>Prepare</h4><p>Logo, communities, events, coaches.</p></div>
+      <div class="rm"><div class="node">02</div><h4>Launch Week</h4><p>Email, SMS, QR codes, every class.</p></div>
+      <div class="rm"><div class="node">03</div><h4>Week One</h4><p>Coaches post. Members join. It feels alive.</p></div>
+      <div class="rm"><div class="node">04</div><h4>Month One</h4><p>Reinforce, nudge, grow what's working.</p></div>
+      <div class="rm"><div class="node">05</div><h4>Thriving</h4><p>Coaches use it without being asked.</p></div>
+    </div>
+
+    <div style="max-width:var(--max);margin:0 auto">
+      <ul class="actions rv">
+        <li><b>Communicate clearly with members.</b> One message, repeated, in the channel they already read.</li>
+        <li><b>Make downloading easy.</b> QR codes at the front desk, lobby and training floor. Test every one.</li>
+        <li><b>Activate your coaches first.</b> Before a single member hears about it. This is Chapter 07, and it is the one step you cannot skip.</li>
+        <li><b>Build the channels that represent the micro-communities</b> already in your gym.</li>
+        <li><b>Build out every event for the next 3–6 months.</b> Show members what they have to look forward to.</li>
+      </ul>
+
+      <div class="note rv">
+        <h4>These are guidelines, not rules</h4>
+        <p>You know your community better than anyone. If email isn't effective for your members, don't rely on email. If you don't normally use SMS, don't start now.</p>
+        <p>Choose the channels you already use, and commit to them consistently.</p>
+      </div>
+
+      <div class="sub-label rv">Avoid these common mistakes</div>
+      <div class="mistakes rv d1">
+        <div class="mis"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span><b>Don't launch without activating coaches first.</b> This is the number one cause of a flat launch.</span></div>
+        <div class="mis"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span><b>Don't over-explain the app.</b> Curiosity works better than a tutorial.</span></div>
+        <div class="mis"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span><b>Don't create too many groups on day one.</b> Five busy rooms beat twenty empty ones.</span></div>
+        <div class="mis"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span><b>Don't expect members to figure it out</b> without reminders.</span></div>
+        <div class="mis"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span><b>Don't expect everyone to join.</b> This will take work, and that's normal.</span></div>
+      </div>
+
+      <div class="checklist rv" data-cl>
+        <header><h4>Day 0–1 · Foundation checklist</h4><div class="cl-count"></div></header>
+        <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Upload gym logo, name and cover image</label>
+        <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Create your core communities</label>
+        <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Add 2–3 upcoming events</label>
+        <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Onboard your coaching team</label>
+        <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Test download links and QR codes on both iOS and Android</label>
+        <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Print and place QR codes: lobby, front desk, training floor</label>
+        <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Load your launch email sequence and schedule it</label>
+      </div>
+
+      <div class="takeaway rv">
+        <h4>The Takeaway</h4>
+        <p>Don't invite people into an empty room.<br><em>Set the room first.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUOTE 06 ============================ -->
+<div class="quote">
+  <p class="rv">"Five busy communities<br>beat twenty empty ones."</p>
+  <div class="attr rv d1">Chapter Six</div>
+</div>
+
+<!-- ============================ CH 06 ============================ -->
+<section class="chapter" id="communities">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num rv"><span class="bar"></span> Chapter 06</div>
+      <h2 class="rv d1">Building Your Communities</h2>
+      <div class="principle rv d2"><span>The guiding principle</span>Don't invent communities. Name the ones that already exist in your gym.</div>
+    </div>
+
+    <div class="body rv">
+      <p>Your gym already has micro-communities. The 6am crew. The people chasing a first pull-up. The runners. The ones who've been here eight years and the ones who walked in Monday terrified.</p>
+      <p>You don't need to create those groups. <strong>You need to give them a name and a door.</strong></p>
+      <p>Start small. Five or six communities is plenty. Every one you add divides attention, and an empty channel does more damage than a missing one. You can always add more. In fact, asking members "what group should we add next?" is one of the best engagement moves you have in week three.</p>
+    </div>
+
+    <div class="sub-label rv">A good starting set</div>
+    <div class="grid g3 rv d1">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h4>General</h4><p>The town square. Announcements, wins, everyday chatter.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="M11 8l-2 5 3 2 1 6M11 8l4 2 2 4M9 13l-4 2"/></svg></div><h4>Run Club</h4><p>Routes, distances, weekend meetups, race chat.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"/></svg></div><h4>Strength</h4><p>Lifting goals, PRs, accessory work, technique questions.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h4>HYROX</h4><p>Event prep, pairs, training partners, race day logistics.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><h4>CrossFit</h4><p>Class-based conversation, scaling, comp prep.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><h4>New Members</h4><p>The most important one. A safe place to ask the obvious question.</p></div>
+    </div>
+
+    <div class="note rv">
+      <h4>Events do the heavy lifting</h4>
+      <p>Build out every event you can for the next 3–6 months, even the recurring ones. A calendar full of things to look forward to is the most persuasive thing a new member can see on day one.</p>
+      <p>Then let RSVP do its job: when someone can see who else is going, "maybe" turns into "I'll be there."</p>
+    </div>
+
+    <ul class="actions rv">
+      <li><b>List the groups that already exist</b> in your gym before you open the app. Write them down.</li>
+      <li><b>Pick five or six.</b> Give each one a coach's name attached to it.</li>
+      <li><b>Seed each community with one post</b> so nobody arrives to silence.</li>
+      <li><b>Load 3–6 months of events,</b> including recurring ones.</li>
+      <li><b>Leave room to grow.</b> Save two ideas for week three, so you have something new to announce.</li>
+    </ul>
+
+    <div class="checklist rv" data-cl>
+      <header><h4>Chapter 06 checklist</h4><div class="cl-count"></div></header>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Create 5 communities</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Assign a coach owner to each one</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Post a welcome message in every community</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Create a New Members community</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Add 3–6 months of events</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Hold back 2 community ideas for week three</label>
+    </div>
+
+    <div class="takeaway rv">
+      <h4>The Takeaway</h4>
+      <p>Communities aren't something you build.<br><em>They're something you name.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUOTE 07 ============================ -->
+<div class="quote">
+  <p class="rv">"Your coaches are the launch.<br>Everything else is support."</p>
+  <div class="attr rv d1">Chapter Seven</div>
+</div>
+
+<!-- ============================ CH 07 ============================ -->
+<section class="chapter" id="coaches">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num rv"><span class="bar"></span> Chapter 07</div>
+      <h2 class="rv d1">Activating Your Coaches</h2>
+      <div class="principle rv d2"><span>The guiding principle</span>Do this first. A launch without coaches is a poster on a wall.</div>
+    </div>
+
+    <div class="body rv">
+      <p>Members don't adopt things because of an email. They adopt things because the person holding the whiteboard mentioned it, twice, like it was normal.</p>
+      <p>Which means coach alignment isn't a step in your launch. It <em>is</em> your launch. Get your coaching team and your front desk in the app, in their channels, and comfortable with what to say <strong>before</strong> a single member hears about it.</p>
+      <p>Give them ownership, not a task list. A coach who owns the Run Club community will tend it. A coach who's been told to "post more" won't.</p>
+    </div>
+
+    <div class="note rv" style="margin-top:34px">
+      <h4>Coaches means your whole team</h4>
+      <p>Front desk, managers, part-time coaches, anyone wearing your logo. Members don't distinguish between staff roles. They just notice who spoke to them. Everything in this chapter applies to every person on your payroll who sees members.</p>
+    </div>
+
+    <div class="sub-label rv">The four coach rules</div>
+    <div class="grid g4 rv d1">
+      <div class="card"><h4>Mention it naturally</h4><p>Like you'd mention a class time change. Not a sales pitch.</p></div>
+      <div class="card"><h4>Don't over-explain</h4><p>Thirty seconds. Curiosity does the rest.</p></div>
+      <div class="card"><h4>Point to the QR</h4><p>Always end by pointing somewhere physical.</p></div>
+      <div class="card"><h4>Let curiosity work</h4><p>You're not teaching software. You're creating interest.</p></div>
+    </div>
+
+    <div class="note rv">
+      <h4>Week one expectation, stated clearly</h4>
+      <p>Coaches post at least three times in week one, in channels or private messages, and connect one-on-one with members after classes. Scale that to your team size, but don't let it be vague.</p>
+      <p>The first 72 hours decide whether the app feels alive. People stick when it feels alive.</p>
+    </div>
+
+    <div class="sub-label rv">What coaches say in class</div>
+    <p class="body rv d1" style="margin-top:-4px">Hand these to your team. Full scripts are in <a href="#assets" style="color:var(--accent)">Launch Assets</a>.</p>
+
+    <div class="cb rv d1">
+      <div class="cb-head"><span>30-second script · primary</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+      <div class="cb-body">"Quick heads up. If you haven't downloaded the Train With Us app yet, this is now where our community lives. You can see what's coming up, who's training, and join groups around what you care about. QR code's at the front desk. Takes a few minutes. I'll see you there."</div>
+    </div>
+
+    <ul class="actions rv">
+      <li><b>Run a 20-minute team meeting</b> before launch. Explain the why from Chapter 02, not the features.</li>
+      <li><b>Get every coach downloaded and profiled</b> in that meeting. Don't leave it to homework.</li>
+      <li><b>Assign each coach a community</b> they own by name.</li>
+      <li><b>Practise the 30-second script out loud.</b> It feels awkward once, then never again.</li>
+      <li><b>Set the week-one bar:</b> three posts, plus one-on-one conversations after class.</li>
+    </ul>
+
+    <div class="checklist rv" data-cl>
+      <header><h4>Chapter 07 checklist</h4><div class="cl-count"></div></header>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Hold the coach alignment meeting</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Invite coaches</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Every coach has downloaded the app and built a profile</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Every coach owns a named community</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Scripts practised out loud as a team</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Week-one posting expectation agreed</label>
+    </div>
+
+    <div class="takeaway rv">
+      <h4>The Takeaway</h4>
+      <p>Members follow coaches, not announcements.<br><em>Activate the floor before you send the email.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUOTE 08 ============================ -->
+<div class="quote">
+  <p class="rv">"The first 72 hours decide<br>whether this feels alive."</p>
+  <div class="attr rv d1">Chapter Eight</div>
+</div>
+
+<!-- ============================ CH 08 ============================ -->
+<section class="chapter" id="thirty">
+  <div class="wide">
+    <div class="ch-head" style="max-width:var(--max);margin:0 auto 48px">
+      <div class="ch-num rv"><span class="bar"></span> Chapter 08</div>
+      <h2 class="rv d1">The First 30 Days</h2>
+      <div class="principle rv d2"><span>The guiding principle</span>Momentum is manufactured in week one and maintained in week four.</div>
+    </div>
+
+    <div class="body rv" style="max-width:var(--max);margin:0 auto 8px">
+      <p>Here's your month. It's not complicated, but it is daily. Tick things off as you go. This is the real plan.</p>
+    </div>
+
+    <div class="cal-week rv">
+      <h4>Week One · Launch &amp; Adoption</h4>
+      <div class="sub">Days 2–7. High activity now is what makes the app feel alive.</div>
+      <div class="cal-row">
+        <div class="day" data-day><div class="day-head"><span class="d">Monday</span><span class="ring"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Send launch email (Email 3)</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> QR codes live in all three spots</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Coaches use the script in every class</label>
+        </div>
+        <div class="day" data-day><div class="day-head"><span class="d">Tuesday</span><span class="ring"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Send SMS #1</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Every coach posts once</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Welcome new joiners by name</label>
+        </div>
+        <div class="day" data-day><div class="day-head"><span class="d">Wednesday</span><span class="ring"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Send Email 4 (Groups)</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Highlight the busiest community in class</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Check download numbers</label>
+        </div>
+        <div class="day" data-day><div class="day-head"><span class="d">Thursday</span><span class="ring"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Send Email 5 (Events and RSVP)</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Push RSVPs for this weekend</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Coaches do one-on-ones after class</label>
+        </div>
+        <div class="day" data-day><div class="day-head"><span class="d">Friday</span><span class="ring"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Send SMS #2</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Share the week's number with your team</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Post the weekend event again</label>
+        </div>
+        <div class="day" data-day><div class="day-head"><span class="d">Weekend</span><span class="ring"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Run the event. Take one photo.</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Post it in the community same day</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Send Email 6 (final push)</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="cal-week rv">
+      <h4>Weeks Two to Four · Engagement &amp; Reinforcement</h4>
+      <div class="sub">The launch is over. This is where it becomes how your gym works.</div>
+      <div class="cal-row">
+        <div class="day wk-card" data-day><div class="day-head"><span class="d">Week Two · Days 8–14</span><span class="ring"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Encourage RSVPs relentlessly</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Highlight active groups in class</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Personally invite quieter members</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Target your community leaders. They want you to win</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Share a small win with your team</label>
+        </div>
+        <div class="day wk-card" data-day><div class="day-head"><span class="d">Week Three · Days 15–21</span><span class="ring"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Identify your strongest groups and leaders</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Ask members: "what group should we add next?"</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Add 1–2 new events based on interest</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Nudge inactive users</label>
+        </div>
+        <div class="day wk-card" data-day><div class="day-head"><span class="d">Week Four · Days 22–30</span><span class="ring"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Launch the community your members asked for</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Review your numbers against Chapter 10</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Recognise your most active coach publicly</label>
+          <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Decide what becomes permanent</label>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width:var(--max);margin:0 auto">
+      <div class="note rv">
+        <h4>Your job in the first three days</h4>
+        <p>Coaches post daily, in channels or private messages. Owners and coaches mention it in person. Every member is encouraged to join at least one channel and one event.</p>
+      </div>
+
+      <div class="takeaway rv">
+        <h4>The Takeaway</h4>
+        <p>Nobody joins something that looks empty.<br><em>Be the activity for the first three days.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUOTE 09 ============================ -->
+<div class="quote">
+  <p class="rv">"Say it in the channel<br>your members already read."</p>
+  <div class="attr rv d1">Chapter Nine</div>
+</div>
+
+<!-- ============================ CH 09 ============================ -->
+<section class="chapter" id="assets">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num rv"><span class="bar"></span> Chapter 09</div>
+      <h2 class="rv d1">Launch Assets</h2>
+      <div class="principle rv d2"><span>The guiding principle</span>Everything here is written and ready. Change the names, keep the structure.</div>
+    </div>
+
+    <div class="body rv">
+      <p>Six libraries. Copy any block with one tap, paste it into your email platform, and swap the tokens for your details.</p>
+      <p class="muted" style="margin-bottom:14px">Anything inside double curly brackets is a <strong style="color:var(--ink)">placeholder</strong>. It is not real text. Swap it for your own details before you send, or map it to the matching merge field in your email platform so it fills in automatically:</p>
+    </div>
+    <div class="tokens rv d1">
+      <span><span class="tok">{{GYM_NAME}}</span> <span class="muted">your gym's name</span></span>
+      <span><span class="tok">{{GYM_OWNER_NAME}}</span> <span class="muted">who the message is from</span></span>
+      <span><span class="tok">{{contact.first_name}}</span> <span class="muted">the member's first name</span></span>
+      <span><span class="tok">{{COMMUNITY_EXAMPLES}}</span> <span class="muted">two or three of your channels</span></span>
+      <span><span class="tok">{{event}}</span> <span class="muted">the event you're promoting</span></span>
+    </div>
+
+    <div class="acc rv">
+
+      <!-- ===== EMAIL ===== -->
+      <div class="acc-item">
+        <button class="acc-btn"><span class="idx">01</span> Email Campaign <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="note" style="margin-top:0;margin-bottom:28px">
+            <h4>Goal of the sequence</h4>
+            <p>Build anticipation. Explain why this matters. Drive downloads fast. Push members into groups so the app sticks.</p>
+            <p><strong style="color:var(--ink)">Send one email every 1–2 days.</strong> The first 72 hours after launch are critical. High activity early makes the app feel alive, and people stick when it feels alive.</p>
+          </div>
+
+          <h3 style="margin-bottom:6px">Email 1 · Teaser</h3>
+          <p class="muted" style="font-size:13.5px">T-3 days · Purpose: curiosity + disruption</p>
+          <div class="cb">
+            <div class="cb-head"><span>Subject options</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Something big is coming to {{GYM_NAME}}
+The way you train is about to change
+We're about to change how this gym connects</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>Body</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Hey {{contact.first_name}},
+
+We're about to roll out something new at {{GYM_NAME}}.
+
+It's not a new class.
+It's not a new program.
+And it's not another thing to "keep up with."
+
+What's coming will change:
+• how you connect with people at the gym
+• how you decide what to train
+• and how easy it feels to stay consistent
+
+Once you see it, you'll wonder how you trained without it.
+
+We'll share more in a few days.
+Just know this: this one matters.
+
+{{GYM_OWNER_NAME}}</div>
+          </div>
+
+          <h3 style="margin:44px 0 6px">Email 2 · Preview</h3>
+          <p class="muted" style="font-size:13.5px">T-1 day · Purpose: prime behaviour + reduce friction</p>
+          <div class="cb">
+            <div class="cb-head"><span>Subject options</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Tomorrow: a better way to train together
+Tomorrow we launch something new at {{GYM_NAME}}
+Get ready to find your people</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>Body</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Hey {{contact.first_name}},
+
+Tomorrow, we're launching something brand new at {{GYM_NAME}}.
+
+It's called Train With Us, and it's where our community will now live.
+
+Here's what you'll be able to do:
+• See what's happening this week
+• Find groups built around what you care about
+• Know who's showing up before you walk in
+• Stay connected without relying on Facebook, Instagram or group texts
+
+Getting started takes a few minutes:
+1. Download the app
+2. Create a profile
+3. Join a group that fits you
+
+We'll send the download link tomorrow.
+
+This is about more than workouts.
+It's about connection.
+
+{{GYM_OWNER_NAME}}</div>
+          </div>
+
+          <h3 style="margin:44px 0 6px">Email 3 · Launch Day</h3>
+          <p class="muted" style="font-size:13.5px">Launch day · Purpose: downloads</p>
+          <div class="cb">
+            <div class="cb-head"><span>Subject options</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">It's live: welcome to Train With Us
+It's here. Your community, all in one place.
+Train With Us is live at {{GYM_NAME}}</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>Body</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Hey {{contact.first_name}},
+
+It's live.
+
+Train With Us is now available, and this is where our {{GYM_NAME}} community officially connects.
+
+Inside the app, you'll find:
+• Groups built around your goals ({{COMMUNITY_EXAMPLES}})
+• Coaches leading their own communities
+• Events you can RSVP to with one tap
+• Members chatting, planning workouts, and meeting up
+
+Thinking about something specific?
+• Training for a race? There's a group for that.
+• Want to lift more? There's a coach-led channel for that.
+• Just want to feel more connected? That's exactly what this is for.
+
+Download here:
+Apple: https://apps.apple.com/ca/app/train-with-us/id6749589955
+Android: https://play.google.com/store/apps/details?id=dev.stacked.trainwithus
+
+Once you're in, join at least one group and say hi.
+
+This is the easiest way to feel like part of the gym, before you even arrive.
+
+{{GYM_OWNER_NAME}}</div>
+          </div>
+
+          <h3 style="margin:44px 0 6px">Email 4 · Groups</h3>
+          <p class="muted" style="font-size:13.5px">L+1 · Purpose: identity + relevance</p>
+          <div class="cb">
+            <div class="cb-head"><span>Subject options</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Find your people inside the gym
+There's a group for what you care about
+This is how you stay connected</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>Body</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Hey {{contact.first_name}},
+
+One of the best parts of Train With Us is how easy it is to find your people.
+
+Inside the app you'll see:
+• Goal-based groups
+• Coach-led communities
+• Members talking about the same things you are
+
+Examples:
+• Race prep
+• Strength or weightlifting
+• Conditioning, run clubs, or open gym meetups
+• Beginner-friendly spaces to ask questions
+
+Instead of guessing where you fit, the app shows you.
+
+Download Train With Us here:
+Apple: https://apps.apple.com/ca/app/train-with-us/id6749589955
+Android: https://play.google.com/store/apps/details?id=dev.stacked.trainwithus
+
+Join a group that matches your goals and see who else is in.
+
+Belonging makes everything easier.
+
+{{GYM_OWNER_NAME}}</div>
+          </div>
+
+          <h3 style="margin:44px 0 6px">Email 5 · Events and RSVP</h3>
+          <p class="muted" style="font-size:13.5px">L+2 · Purpose: accountability</p>
+          <div class="cb">
+            <div class="cb-head"><span>Subject options</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Know who's going before you show up
+One tap that changes everything
+This is how people stay consistent</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>Body</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Hey {{contact.first_name}},
+
+Here's one feature members are already loving: RSVP.
+
+Inside Train With Us, you can:
+• See upcoming events
+• Tap RSVP
+• Instantly see who's going
+
+That changes everything.
+
+When you know people are expecting you, showing up gets easier.
+
+No more guessing.
+No more "maybe."
+Just clear plans with real people.
+
+Get started here:
+Apple: https://apps.apple.com/ca/app/train-with-us/id6749589955
+Android: https://play.google.com/store/apps/details?id=dev.stacked.trainwithus
+
+Download the app, join a group, and RSVP to something this week.
+
+{{GYM_OWNER_NAME}}</div>
+          </div>
+
+          <h3 style="margin:44px 0 6px">Email 6 · Final Push</h3>
+          <p class="muted" style="font-size:13.5px">L+3 / L+4 · Purpose: FOMO + social proof</p>
+          <div class="cb">
+            <div class="cb-head"><span>Subject options</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Most of the gym is already inside
+Don't miss where the community lives now
+This is where {{GYM_NAME}} connects</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>Body</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Hey {{contact.first_name}},
+
+Quick reminder: Train With Us is now the easiest way to stay connected at {{GYM_NAME}}.
+
+Members are already:
+• Planning workouts together
+• Joining channels
+• RSVP'ing to events
+• Meeting people they hadn't trained with before
+
+If you haven't downloaded it yet, this is your nudge.
+
+Join us here:
+Apple: https://apps.apple.com/ca/app/train-with-us/id6749589955
+Android: https://play.google.com/store/apps/details?id=dev.stacked.trainwithus
+
+Once you're in, everything makes more sense.
+
+{{GYM_OWNER_NAME}}</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- ===== SMS ===== -->
+      <div class="acc-item">
+        <button class="acc-btn"><span class="idx">02</span> SMS Campaign <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner">
+          <div class="note" style="margin-top:0;margin-bottom:28px">
+            <h4>Only if you already text your members</h4>
+            <p>SMS reinforces the emails and catches members who don't read email. If SMS isn't already part of how you communicate, skip this entirely. Don't start a new channel during a launch.</p>
+            <p>Keep texts short, human and clear.</p>
+          </div>
+
+          <div class="cb">
+            <div class="cb-head"><span>SMS 1 · launch day</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">{{GYM_NAME}}: We just launched Train With Us, the new home for our community. Download + join your first group: https://apps.apple.com/ca/app/train-with-us/id6749589955</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>SMS 2 · feature hook</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">{{GYM_NAME}}: Inside Train With Us you can see who's training, join coach-led groups, and RSVP to events. This is where the community lives now → https://apps.apple.com/ca/app/train-with-us/id6749589955</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>SMS 3 · social proof</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">{{GYM_NAME}}: Members are already using Train With Us to plan workouts and meet training partners. Join us here: https://apps.apple.com/ca/app/train-with-us/id6749589955</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>SMS 4 · final nudge (optional)</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">{{GYM_NAME}}: Last nudge. Train With Us makes showing up easier. Download + join a group today: https://apps.apple.com/ca/app/train-with-us/id6749589955</div>
+          </div>
+          <p class="muted" style="font-size:13.5px;margin-top:22px">Android link, if you need it separately: https://play.google.com/store/apps/details?id=dev.stacked.trainwithus</p>
+        </div></div>
+      </div>
+
+      <!-- ===== COACH SCRIPTS ===== -->
+      <div class="acc-item">
+        <button class="acc-btn"><span class="idx">03</span> Coach Scripts <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner">
+          <p style="margin-top:0">Use these before the warm-up or right after class. Mention it naturally, don't over-explain, point to the QR code, and let curiosity do the work.</p>
+
+          <div class="cb">
+            <div class="cb-head"><span>30 seconds · primary</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">"Quick heads up. If you haven't downloaded the Train With Us app yet, this is now where our community lives. You can see what's coming up, who's training, and join groups around what you care about. QR code's at the front desk. Takes a few minutes. I'll see you there."</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>10–15 seconds · short reminder</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">"If you're looking for training partners or want to stay in the loop, grab the Train With Us app. That's where we're organising everything now."</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>After class · casual</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">"Nice work today. If you're coming to {{event}} this week, hop into the Train With Us app and RSVP. It makes showing up easier when you know who's going."</div>
+          </div>
+
+          <div class="note">
+            <h4>Coach rules</h4>
+            <p>Mention it naturally. No over-explaining. Point to the QR. Let curiosity do the work.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- ===== FRONT DESK ===== -->
+      <div class="acc-item">
+        <button class="acc-btn"><span class="idx">04</span> Front Desk Scripts <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner">
+          <p style="margin-top:0">The front desk gets more one-on-one moments than anyone in the building. Keep it to a sentence and a gesture toward the QR code.</p>
+
+          <div class="cb">
+            <div class="cb-head"><span>Existing member checking in</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">"Hey, are you on Train With Us yet? It's where all our groups and events live now. QR's right here, takes two minutes."</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>Brand new member · day one</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">"One last thing before you go. Download Train With Us and join the New Members group. It's the fastest way to meet people here, and honestly it makes the first few weeks a lot less intimidating."</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>Member asks "what is it?"</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">"It's the social side of the gym. Groups based on what you're training for, events you can RSVP to, and you can see who's going before you show up. It's not booking or billing, just the community part."</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>Member who's been quiet lately</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">"Good to see you. There's a group in the app for exactly what you're working on. I'll add you if you want. A few people in there train the same time as you."</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- ===== CONTESTS ===== -->
+      <div class="acc-item">
+        <button class="acc-btn"><span class="idx">05</span> Contest Ideas <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner">
+          <p style="margin-top:0">Contests are a launch-week accelerant, not a strategy. Use one, keep it short, and make the winning action the behaviour you actually want.</p>
+
+          <div class="grid g2" style="margin:26px 0 8px">
+            <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v5a6 6 0 0 1-12 0V3z"/><path d="M9 21h6M12 14v7"/></svg></div><h4>First 50 In</h4><p>First fifty members to download and join a community go into a draw. Announce the count daily. The number itself creates urgency.</p></div>
+            <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="3.4"/><path d="M20 8v6M17 11h6"/></svg></div><h4>Bring a Partner</h4><p>RSVP to an event with someone you've never trained with. Both entered. Directly builds the connections you're after.</p></div>
+            <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></div><h4>Full House</h4><p>If an event hits 100% RSVP through the app, the whole group gets something. Collective goal, collective pressure.</p></div>
+            <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="19" cy="17" r="3"/></svg></div><h4>Coach's Pick</h4><p>Each coach picks the most helpful member in their community each week. Rewards contribution, not just presence.</p></div>
+            <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6 6.6 1-4.8 4.6 1.1 6.4L12 17l-5.8 3 1.1-6.4L2.5 9 9.1 8z"/></svg></div><h4>Name the Next Community</h4><p>Members suggest the next group. Winner gets it named after their idea. Costs nothing, generates real engagement.</p></div>
+            <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div><h4>Streak Week</h4><p>RSVP and attend three events in one week. Simple, repeatable, and it builds the habit you want long term.</p></div>
+          </div>
+
+          <div class="note">
+            <h4>One rule for contests</h4>
+            <p>Reward the behaviour, not the download. A prize for downloading gets you installs. A prize for RSVPing to something with a person gets you a community.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- ===== SOCIAL ===== -->
+      <div class="acc-item">
+        <button class="acc-btn"><span class="idx">06</span> Social Posts <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner">
+          <p style="margin-top:0">Short, plain, no hype. Post from the gym account and have coaches share to stories.</p>
+
+          <div class="cb">
+            <div class="cb-head"><span>Teaser · T-3 days</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Something's changing at {{GYM_NAME}} this week.
+
+Not a new class. Not a new program.
+
+Something that makes showing up easier.
+
+Three days.</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>Launch day</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Train With Us is live at {{GYM_NAME}}.
+
+This is where our community lives now. Groups built around what you're actually training for, events you can RSVP to in one tap, and the ability to see who's going before you walk in.
+
+Link in bio. Join one group and say hi.</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>Why it matters</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Most people don't quit the gym because of the workouts.
+
+They quit because they never felt connected.
+
+That's the whole reason we brought Train With Us to {{GYM_NAME}}.
+
+Belonging → consistency → results.
+
+Link in bio.</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>Coach spotlight</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">Coach [NAME] is running the [COMMUNITY] group inside Train With Us.
+
+If that's what you're chasing, that's where you should be.
+
+Download, join, introduce yourself. Link in bio.</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>Event RSVP push</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">{{event}}, [DAY] at [TIME].
+
+RSVP in Train With Us so you can see who else is coming.
+
+Turns out "maybe" becomes "definitely" pretty fast when you know your people will be there.</div>
+          </div>
+          <div class="cb">
+            <div class="cb-head"><span>Social proof · week one</span><button class="cp"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button></div>
+            <div class="cb-body">[NUMBER] of you joined Train With Us this week.
+
+People are planning sessions, filling events, and meeting members they'd never trained with.
+
+If you're not in yet, this is your nudge. Link in bio.</div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="checklist rv" data-cl>
+      <header><h4>Launch assets checklist</h4><div class="cl-count"></div></header>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Email sequence loaded and scheduled</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Placeholders swapped for your gym's details</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> SMS decided, using it or deliberately not</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Coach scripts shared with the team</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Front desk briefed</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Print QR codes</label>
+      <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Social posts queued</label>
+    </div>
+
+    <div class="takeaway rv">
+      <h4>The Takeaway</h4>
+      <p>The assets aren't the launch.<br><em>Consistency in one channel beats presence in five.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUOTE 10 ============================ -->
+<div class="quote">
+  <p class="rv">"Watch conversations,<br>not downloads."</p>
+  <div class="attr rv d1">Chapter Ten</div>
+</div>
+
+<!-- ============================ CH 10 ============================ -->
+<section class="chapter" id="metrics">
+  <div class="wide">
+    <div class="ch-head" style="max-width:var(--max);margin:0 auto 48px">
+      <div class="ch-num rv"><span class="bar"></span> Chapter 10</div>
+      <h2 class="rv d1">Measuring Success</h2>
+      <div class="principle rv d2"><span>The guiding principle</span>Downloads tell you they heard you. Conversations tell you it's working.</div>
+    </div>
+
+    <div class="body rv" style="max-width:var(--max);margin:0 auto">
+      <p>Downloads are the easiest number to celebrate and the least meaningful. A member who downloads and never joins a group has changed nothing about their life or their membership.</p>
+      <p>So track downloads for the first week, then shift your attention down the list, to joins, RSVPs and conversations. That's where retention actually lives.</p>
+    </div>
+
+    <div class="metrics rv d1" id="metrics">
+      <div class="metric">
+        <div class="m-top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></div><span class="m-trend">Week 1</span></div>
+        <div class="m-val" data-count="312">0</div>
+        <div class="m-name">Downloads</div>
+        <div class="m-track"><i data-w="72"></i></div>
+        <div class="m-foot">Target: 50% of active members in week one</div>
+      </div>
+      <div class="metric">
+        <div class="m-top"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="7" r="2.2"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3A4.5 4.5 0 0 1 15 18.5V20"/></svg></div><span class="m-trend">Week 1</span></div>
+        <div class="m-val" data-count="248">0</div>
+        <div class="m-name">Community Joins</div>
+        <div class="m-track"><i data-w="64"></i></div>
+        <div class="m-foot">Every member in at least one group</div>
+      </div>
+      <div class="metric">
+        <div class="m-top"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></div><span class="m-trend">Week 1</span></div>
+        <div class="m-val" data-count="86">0</div>
+        <div class="m-name">Event RSVPs</div>
+        <div class="m-track"><i data-w="58"></i></div>
+        <div class="m-foot">Rising week over week is the signal</div>
+      </div>
+      <div class="metric">
+        <div class="m-top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><circle cx="10" cy="7" r="3.4"/><path d="M18 4l3 3-3 3"/></svg></div><span class="m-trend">Week 1</span></div>
+        <div class="m-val" data-count="41">0</div>
+        <div class="m-name">Coach Posts</div>
+        <div class="m-track"><i data-w="81"></i></div>
+        <div class="m-foot">Minimum 3 per coach in week one</div>
+      </div>
+      <div class="metric">
+        <div class="m-top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0-7.1-4.3L3.5 20l4.3-1.4A8 8 0 0 0 12 20z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg></div><span class="m-trend">Week 1</span></div>
+        <div class="m-val" data-count="574">0</div>
+        <div class="m-name">Conversations</div>
+        <div class="m-track"><i data-w="88"></i></div>
+        <div class="m-foot">The number that predicts retention</div>
+      </div>
+      <div class="metric">
+        <div class="m-top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><span class="m-trend">Week 1</span></div>
+        <div class="m-val" data-count="196">0</div>
+        <div class="m-name">Weekly Active Members</div>
+        <div class="m-track"><i data-w="67"></i></div>
+        <div class="m-foot">Watch the trend, not the day</div>
+      </div>
+    </div>
+    <p class="muted rv" style="max-width:var(--max);margin:20px auto 0;font-size:13px">Illustrative figures. Your dashboard will show your own.</p>
+
+    <div style="max-width:var(--max);margin:0 auto">
+      <div class="sub-label rv">What good looks like</div>
+      <div class="target rv d1">
+        <div class="card"><b>50%</b><p>of active members downloaded in week one. That's a strong week.</p></div>
+        <div class="card"><b>60–80%</b><p>of active members downloaded by day 30.</p></div>
+        <div class="card"><b>Every member</b><p>in at least one community, and event RSVPs filling.</p></div>
+        <div class="card"><b>No reminders</b><p>Coaches using the app without being asked. This is the real finish line.</p></div>
+      </div>
+
+      <div class="note rv">
+        <h4>Share the numbers with your team</h4>
+        <p>"50% of our members joined this week" is a better motivator for a coaching team than any instruction you could give them. Momentum is contagious, but only if people can see it.</p>
+      </div>
+
+      <div class="checklist rv" data-cl>
+        <header><h4>Chapter 10 checklist</h4><div class="cl-count"></div></header>
+        <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Check % downloaded at the end of week one</label>
+        <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Check % who joined at least one group</label>
+        <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Track event RSVPs week over week</label>
+        <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Review coach posting against the week-one bar</label>
+        <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Share the numbers with your team weekly</label>
+        <label class="check"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Do a day-30 review against these targets</label>
+      </div>
+
+      <div class="takeaway rv">
+        <h4>The Takeaway</h4>
+        <p>Downloads are attention.<br><em>Conversations are community.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUOTE 11 ============================ -->
+<div class="quote">
+  <p class="rv">"Every question below<br>has been asked before."</p>
+  <div class="attr rv d1">Chapter Eleven</div>
+</div>
+
+<!-- ============================ CH 11 ============================ -->
+<section class="chapter" id="faq">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-num rv"><span class="bar"></span> Chapter 11</div>
+      <h2 class="rv d1">Frequently Asked Questions</h2>
+      <div class="principle rv d2"><span>The guiding principle</span>If you're wondering it, someone already asked. Here are the honest answers.</div>
+    </div>
+
+    <div class="acc rv">
+      <div class="acc-item">
+        <button class="acc-btn">Does this replace our booking or billing system? <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner"><p style="margin:0">No. Train With Us is the social layer: communities, events, RSVPs, conversations. It doesn't do class scheduling, billing, or performance tracking, and it isn't trying to. Keep whatever you use for those.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">How many channels should we start with? <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner"><p>Five or six. Enough that most members see themselves in one, few enough that each stays busy. An empty channel does more damage than a missing one.</p><p>The easiest way to choose is to stop inventing and start naming. Link your channels to the things and the people already leading at your gym: your run club, the Saturday Sweat Session, Claire's Mobility, the 6am crew, your new member intake. Those already have momentum and a face attached, which is exactly what makes a channel feel alive on day one.</p><p style="margin:0">Hold two ideas back so you have something new to announce in week three.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">What if our coaches aren't into it? <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner"><p>Then don't launch yet. A launch without coaches is a poster on a wall.</p><p style="margin:0">Usually resistance is about workload, not the tool. Reframe it: this isn't extra admin, it's the same relationship-building they already do, somewhere it doesn't vanish when class ends. Then give them ownership of a named community rather than a task list.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">Do we have to use email and SMS? <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner"><p style="margin:0">No. These are guidelines, not rules. You know your community better than anyone. If email isn't effective for your members, don't lean on it. If you don't normally text them, don't start during a launch. Pick the channels you already use and commit to them consistently.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">What's a realistic adoption rate? <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner"><p style="margin:0">50% of active members in week one is a really good week. 60–80% by day 30 is a successful launch. Don't expect everyone. Some members will never download an app, and that's fine. The goal is a critical mass big enough that the room feels alive.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">Adoption stalled after week one. What now? <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner"><p>Almost always one of three things: coaches stopped posting, there's nothing on the calendar worth RSVPing to, or nobody's being invited by name.</p><p style="margin:0">Fix them in that order. Get coaches posting again, add two events, and have coaches personally invite ten quiet members each. Public campaigns don't restart momentum. Individual invitations do.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">How much time does this take from me each week? <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner"><p style="margin:0">In launch month: a few minutes a day, plus one item on your weekly team agenda. After that, less, because your team and your members carry it. What it does require is consistency. Ten minutes daily for thirty days beats a heroic weekend.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">Should we run a contest? <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner"><p style="margin:0">Optional, and only if you reward the right behaviour. A prize for downloading gets you installs. A prize for RSVPing to an event with someone you've never trained with gets you a community. Ideas are in Chapter 09.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">We already have a Facebook group. Why change? <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner"><p>Because a Facebook group was never built to do this job. It was the best option available, not the right one.</p><p>In a Facebook group everything lands in one undifferentiated feed, ranked by an algorithm you don't control, next to ads and family photos and whatever else is competing for attention. There's no way to see who's actually coming on Saturday. There's no way for a member training for their first race to find the four other people doing the same thing. And you have no visibility at all into who's engaged and who's drifting.</p><p>Train With Us gives every micro-community its own room, gives events real RSVPs your members can see, and gives you a Dashboard that tells you what's happening with your people. That's not a nicer version of a Facebook group. It's a different job.</p><p style="margin:0">Practically: pick one home and say so clearly. Running both splits your community in half and doubles your work. Move your announcements and events across, then let the old group go quiet naturally rather than making a production out of closing it.</p></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">What's the one thing that matters most? <span class="plus"></span></button>
+        <div class="acc-body"><div class="acc-inner"><p style="margin:0">Coaches. If your coaching team uses it without being reminded, everything else follows. If they don't, nothing else will save it.</p></div></div>
+      </div>
+    </div>
+
+    <div class="takeaway rv">
+      <h4>The Takeaway</h4>
+      <p>Train With Us is a tool, not a shortcut.<br><em>When you work the tool, the tool works for you.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ QUOTE 12 ============================ -->
+<div class="quote">
+  <p class="rv">"Connection shouldn't<br>be left to chance."</p>
+  <div class="attr rv d1">Chapter Twelve</div>
+</div>
+
+<!-- ============================ CH 12 ============================ -->
+<section class="final" id="final">
+  <div class="final-glow"></div>
+  <div class="wrap">
+    <div class="ch-num rv" style="justify-content:center"><span class="bar"></span> Chapter 12</div>
+    <h2 class="rv d1">Final Thoughts</h2>
+    <div class="body rv d2" style="margin-top:38px;text-align:left">
+      <p class="lede">We built Train With Us because we kept watching good gyms lose good people for reasons that had nothing to do with coaching.</p>
+      <p>You already know how to run a class. You know how to program, how to scale, how to coach someone through their first six weeks. That was never the gap.</p>
+      <p>The gap was everything that happens in the ten minutes on either side of the hour. Whether someone gets spoken to, whether anyone notices they're back, whether there's a reason to come Saturday. That's where memberships are actually won and lost, and until now it's been almost entirely left to chance.</p>
+      <p>The next thirty days are your chance to stop leaving it there. Not with a feature. With a habit: coaches who post, events worth showing up to, and members who get invited by name.</p>
+      <p>It takes work. We won't pretend otherwise. But <strong>Train With Us turns your gym from a place people go into a place they belong</strong>, and there is no more durable business than that.</p>
+      <p class="muted">Go build it. We're right here if you need us.</p>
+    </div>
+
+    <div class="closer rv">
+      Don't launch an app.
+      <em>Launch a community.</em>
+    </div>
+    <div class="sig rv d1">The Train With Us Founders</div>
+
+    <div class="cta-row rv d2" style="justify-content:center;margin-top:48px">
+      <a class="btn btn-p" href="#prepare">Back to Preparing for Launch
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-s" href="#assets">Launch Assets</a>
+    </div>
+  </div>
+</section>
+
+<footer>Train With Us · The Community Launch Guide</footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- reveal on scroll ---------- */
+  var revealObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); revealObs.unobserve(e.target); }
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+  document.querySelectorAll('.rv').forEach(function(el){ revealObs.observe(el); });
+
+  /* ---------- staged visuals (formula, roadmap) ---------- */
+  ['formula','roadmap'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var o = new IntersectionObserver(function(en){
+      en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); o.unobserve(e.target); } });
+    },{threshold:0.3});
+    o.observe(el);
+  });
+
+  /* ---------- scroll progress bar ---------- */
+  var bar = document.getElementById('bar');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- active chapter in sidebar ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('#navList a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function setActive(){
+    var y = window.scrollY + window.innerHeight * 0.32;
+    var idx = -1;
+    sections.forEach(function(s,i){ if(s.offsetTop <= y) idx = i; });
+    links.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', setActive, {passive:true});
+  window.addEventListener('resize', setActive);
+  setActive();
+
+  /* ---------- mobile nav ---------- */
+  var nav = document.getElementById('nav'), scrim = document.getElementById('scrim'), mb = document.getElementById('menuBtn');
+  function closeNav(){ nav.classList.remove('open'); scrim.classList.remove('on'); }
+  if(mb){
+    mb.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      scrim.classList.toggle('on', open);
+    });
+  }
+  scrim.addEventListener('click', closeNav);
+  links.forEach(function(a){ a.addEventListener('click', closeNav); });
+
+  /* ---------- checklists ---------- */
+  var allChecks = Array.prototype.slice.call(document.querySelectorAll('.check'));
+  function updateCounts(){
+    document.querySelectorAll('[data-cl]').forEach(function(cl){
+      var items = cl.querySelectorAll('.check');
+      var done = cl.querySelectorAll('.check.done').length;
+      var out = cl.querySelector('.cl-count');
+      if(out) out.innerHTML = '<b>' + done + '</b> of ' + items.length + ' complete';
+    });
+    document.querySelectorAll('[data-day]').forEach(function(d){
+      var items = d.querySelectorAll('.check');
+      d.classList.toggle('done', items.length > 0 && d.querySelectorAll('.check.done').length === items.length);
+    });
+    var total = allChecks.length;
+    var done = document.querySelectorAll('.check.done').length;
+    var fill = document.getElementById('clFill'), txt = document.getElementById('clText');
+    if(fill) fill.style.width = (total ? (done/total)*100 : 0) + '%';
+    if(txt) txt.textContent = done + ' / ' + total;
+  }
+  allChecks.forEach(function(c){
+    c.addEventListener('click', function(ev){
+      ev.preventDefault();
+      c.classList.toggle('done');
+      updateCounts();
+    });
+  });
+  updateCounts();
+
+  /* ---------- accordions ---------- */
+  document.querySelectorAll('.acc-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var body = item.querySelector('.acc-body');
+      var open = item.classList.toggle('open');
+      body.style.maxHeight = open ? (body.scrollHeight + 400) + 'px' : '0px';
+    });
+  });
+
+  /* ---------- copy buttons ---------- */
+  document.querySelectorAll('.cp').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var block = btn.closest('.cb');
+      var text = block ? block.querySelector('.cb-body').innerText : '';
+      var done = function(){
+        var orig = btn.innerHTML;
+        btn.classList.add('ok');
+        btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Copied';
+        setTimeout(function(){ btn.classList.remove('ok'); btn.innerHTML = orig; }, 1800);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
+      } else { fallback(text, done); }
+    });
+  });
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- safety net: never leave content invisible ---------- */
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      var f = document.getElementById('formula');
+      if(f && !f.classList.contains('in') && f.getBoundingClientRect().top < window.innerHeight) f.classList.add('in');
+      var r = document.getElementById('roadmap');
+      if(r && !r.classList.contains('in') && r.getBoundingClientRect().top < window.innerHeight) r.classList.add('in');
+    }, 1200);
+  });
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+    ['formula','roadmap'].forEach(function(id){ var e=document.getElementById(id); if(e) e.classList.add('in'); });
+  }
+
+  /* ---------- metric counters ---------- */
+  var mWrap = document.getElementById('metrics');
+  if(mWrap){
+    var mo = new IntersectionObserver(function(en){
+      en.forEach(function(e){
+        if(!e.isIntersecting) return;
+        mo.unobserve(e.target);
+        e.target.querySelectorAll('.m-track i').forEach(function(i){ i.style.width = i.dataset.w + '%'; });
+        e.target.querySelectorAll('.m-val').forEach(function(el){
+          var target = parseInt(el.dataset.count,10) || 0, start = null, dur = 1400;
+          function step(t){
+            if(!start) start = t;
+            var p = Math.min((t - start)/dur, 1);
+            var eased = 1 - Math.pow(1-p, 3);
+            el.textContent = Math.round(target * eased).toLocaleString();
+            if(p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      });
+    },{threshold:0.25});
+    mo.observe(mWrap);
+  }
+})();
+</script>
+</body>
+</html>
